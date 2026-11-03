@@ -5,6 +5,7 @@ use bevy_replicon_renet::{
     netcode::{ClientAuthentication, NetcodeClientTransport, NetcodeError},
     renet::{ConnectionConfig, DefaultChannel},
 };
+use rand::{RngExt, rng};
 
 pub fn create_client_configuration() -> RenetClient {
     RenetClient::new(ConnectionConfig {
@@ -14,15 +15,18 @@ pub fn create_client_configuration() -> RenetClient {
     })
 }
 
-pub fn create_client_transport_configuration() -> Result<NetcodeClientTransport, NetcodeError> {
-    let server_address = "127.0.0.1:5000";
+pub fn create_client_transport_configuration(
+    server_address: &str,
+) -> Result<NetcodeClientTransport, NetcodeError> {
+    let mut rand = rng();
+    // let server_address = "127.0.0.1:5000";
     let client_address = "127.0.0.1:0";
     let authentication = ClientAuthentication::Unsecure {
         server_addr: match server_address.parse() {
             Ok(addr) => addr,
             Err(_) => return Err(NetcodeError::ClientNotConnected),
         },
-        client_id: 0,
+        client_id: rand.random_range(0..u64::MAX),
         user_data: None,
         protocol_id: 0,
     };

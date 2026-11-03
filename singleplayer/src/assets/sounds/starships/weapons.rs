@@ -1,8 +1,8 @@
 use bevy::reflect::Reflect;
 use core::fmt::Display;
-use rand_derive2::RandGen;
+use strum::VariantArray;
 
-#[derive(Default, RandGen, Debug, PartialEq, Reflect)]
+#[derive(Default, Debug, PartialEq, Reflect, VariantArray)]
 pub enum WeaponSound {
     #[default]
     Blaster1,
@@ -99,3 +99,39 @@ impl Display for WeaponSound {
         }
     }
 }
+
+// impl Distribution<WeaponSound> for StandardUniform {
+//     fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> WeaponSound {
+//         match rng.random_range(0..WeaponSound::VARIANTS.len()) {
+//             0 => WeaponSound::Blaster1,
+//             1 => WeaponSound::Blaster2,
+//             2 => WeaponSound::Exotic1,
+//             3 => WeaponSound::Exotic2,
+//             4 => WeaponSound::Exotic3,
+//             5 => WeaponSound::Exotic4,
+//             6 => WeaponSound::Exotic5,
+//             7 => WeaponSound::Exotic6,
+//             8 => WeaponSound::Mine1,
+//             9 => WeaponSound::Mine2,
+//             10 => WeaponSound::Mine3,
+//             11 => WeaponSound::Mine4,
+//             12 => WeaponSound::Mine5,
+//             13 => WeaponSound::Mine6,
+//             14 => WeaponSound::Torpedo1,
+//             15 => WeaponSound::Torpedo2,
+//             16 => WeaponSound::Torpedo3,
+//             17 => WeaponSound::Impact1,
+//             18 => WeaponSound::Impact2,
+//             19 => WeaponSound::Impact3,
+//             20 => WeaponSound::Impact4,
+//             21 => WeaponSound::Impact5,
+//             22 => WeaponSound::Impact6,
+//             23 => WeaponSound::Impact7,
+//             24 => WeaponSound::Impact8,
+//             25 => WeaponSound::Impact9,
+//             26 => WeaponSound::Impact10,
+//             27 => WeaponSound::Impact11,
+//             _ => WeaponSound::Impact12,
+//         }
+//     }
+// }

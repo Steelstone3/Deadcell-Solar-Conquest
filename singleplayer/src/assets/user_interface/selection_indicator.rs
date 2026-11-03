@@ -1,8 +1,8 @@
 use bevy::reflect::Reflect;
-use rand_derive2::RandGen;
 use std::fmt::Display;
+use strum::VariantArray;
 
-#[derive(RandGen, Debug, PartialEq, Reflect, Clone, Copy)]
+#[derive(VariantArray, Debug, PartialEq, Reflect, Clone, Copy)]
 pub enum SelectionIndicator {
     SelectionIndicator,
     SelectionBox,

@@ -2,15 +2,15 @@ use bevy::ecs::resource::Resource;
 
 #[derive(Resource)]
 pub struct GameSettings {
-    pub number_of_players: usize,
     pub map_size: i32,
+    pub lobby: Vec<u64>,
 }
 
 impl Default for GameSettings {
     fn default() -> Self {
         Self {
-            number_of_players: 2,
-            map_size: 8,
+            map_size: 32,
+            lobby: Vec::new(),
         }
     }
 }

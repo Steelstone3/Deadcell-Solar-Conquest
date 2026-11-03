@@ -1,7 +1,11 @@
 use core::fmt::Display;
-use rand_derive2::RandGen;
+use rand::{
+    Rng, RngExt,
+    distr::{Distribution, StandardUniform},
+};
+use strum::VariantArray;
 
-#[derive(Default, RandGen)]
+#[derive(Default, VariantArray)]
 pub enum MusicSound {
     #[default]
     MenuMusic,
@@ -49,6 +53,23 @@ impl Display for MusicSound {
             MusicSound::NoozlerCombat => {
                 write!(formatter, "sounds/music/combat/noozler_combat.ogg")
             }
+        }
+    }
+}
+
+impl Distribution<MusicSound> for StandardUniform {
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> MusicSound {
+        match rng.random_range(0..MusicSound::VARIANTS.len()) {
+            1 => MusicSound::MenuMusic,
+            2 => MusicSound::CreditMusic,
+            3 => MusicSound::Background1,
+            4 => MusicSound::Background2,
+            5 => MusicSound::Background3,
+            6 => MusicSound::Background4,
+            7 => MusicSound::Background5,
+            8 => MusicSound::AtarkCombat,
+            9 => MusicSound::KarcanCombat,
+            _ => MusicSound::NoozlerCombat,
         }
     }
 }

@@ -1,9 +1,13 @@
 use bevy::reflect::Reflect;
-use rand_derive2::RandGen;
+use rand::{
+    Rng, RngExt,
+    distr::{Distribution, StandardUniform},
+};
 use serde::{Deserialize, Serialize};
 use std::fmt::Display;
+use strum::VariantArray;
 
-#[derive(RandGen, Copy, Clone, Debug, PartialEq, Reflect, Deserialize, Serialize)]
+#[derive(VariantArray, Copy, Clone, Debug, PartialEq, Reflect, Deserialize, Serialize)]
 pub enum PlanetSprites {
     AridWorld1,
     AridWorld2,
@@ -30,11 +34,6 @@ pub enum PlanetSprites {
     GasGiantWorld3,
     GasGiantWorld4,
     GasGiantWorld5,
-    // GasGiantWorld6,
-    // GasGiantWorld7,
-    // GasGiantWorld8,
-    // GasGiantWorld9,
-    // GasGiantWorld10,
     IceWorld1,
     IceWorld2,
     IceWorld3,
@@ -65,16 +64,6 @@ pub enum PlanetSprites {
     WetWorld8,
     WetWorld9,
     WetWorld10,
-    // BlackHole1,
-    // BlackHole2,
-    // BlackHole3,
-    // BlackHole4,
-    // BlackHole5,
-    // Galaxy1,
-    // Galaxy2,
-    // Galaxy3,
-    // Galaxy4,
-    // Galaxy5,
 }
 
 impl Display for PlanetSprites {
@@ -155,21 +144,6 @@ impl Display for PlanetSprites {
             PlanetSprites::GasGiantWorld5 => {
                 write!(formatter, "images/planets/gas_giant_world_5.png")
             }
-            // PlanetSprite::GasGiantWorld6 => {
-            //     write!(formatter, "images/planets/gas_giant_world_6.png")
-            // }
-            // PlanetSprite::GasGiantWorld7 => {
-            //     write!(formatter, "images/planets/gas_giant_world_7.png")
-            // }
-            // PlanetSprite::GasGiantWorld8 => {
-            //     write!(formatter, "images/planets/gas_giant_world_8.png")
-            // }
-            // PlanetSprite::GasGiantWorld9 => {
-            //     write!(formatter, "images/planets/gas_giant_world_9.png")
-            // }
-            // PlanetSprite::GasGiantWorld10 => {
-            //     write!(formatter, "images/planets/gas_giant_world_10.png")
-            // }
             PlanetSprites::IceWorld1 => {
                 write!(formatter, "images/planets/ice_world_1.png")
             }
@@ -259,36 +233,69 @@ impl Display for PlanetSprites {
             }
             PlanetSprites::WetWorld10 => {
                 write!(formatter, "images/planets/wet_world_10.png")
-            } // PlanetSprite::BlackHole1 => {
-              //     write!(formatter, "images/planets/black_hole_1.png")
-              // }
-              // PlanetSprite::BlackHole2 => {
-              //     write!(formatter, "images/planets/black_hole_2.png")
-              // }
-              // PlanetSprite::BlackHole3 => {
-              //     write!(formatter, "images/planets/black_hole_3.png")
-              // }
-              // PlanetSprite::BlackHole4 => {
-              //     write!(formatter, "images/planets/black_hole_4.png")
-              // }
-              // PlanetSprite::BlackHole5 => {
-              //     write!(formatter, "images/planets/black_hole_5.png")
-              // }
-              // PlanetSprite::Galaxy1 => {
-              //     write!(formatter, "images/planets/galaxy_1.png")
-              // }
-              // PlanetSprite::Galaxy2 => {
-              //     write!(formatter, "images/planets/galaxy_2.png")
-              // }
-              // PlanetSprite::Galaxy3 => {
-              //     write!(formatter, "images/planets/galaxy_3.png")
-              // }
-              // PlanetSprite::Galaxy4 => {
-              //     write!(formatter, "images/planets/galaxy_4.png")
-              // }
-              // PlanetSprite::Galaxy5 => {
-              //     write!(formatter, "images/planets/galaxy_5.png")
-              // }
+            }
+        }
+    }
+}
+
+impl Distribution<PlanetSprites> for StandardUniform {
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> PlanetSprites {
+        match rng.random_range(0..PlanetSprites::VARIANTS.len()) {
+            1 => PlanetSprites::AridWorld1,
+            2 => PlanetSprites::AridWorld2,
+            3 => PlanetSprites::AridWorld3,
+            4 => PlanetSprites::AridWorld4,
+            5 => PlanetSprites::AridWorld5,
+            6 => PlanetSprites::AridWorld6,
+            7 => PlanetSprites::AridWorld7,
+            8 => PlanetSprites::AridWorld8,
+            9 => PlanetSprites::AridWorld9,
+            10 => PlanetSprites::AridWorld10,
+            11 => PlanetSprites::BarrenWorld1,
+            12 => PlanetSprites::BarrenWorld2,
+            13 => PlanetSprites::BarrenWorld3,
+            14 => PlanetSprites::BarrenWorld4,
+            15 => PlanetSprites::BarrenWorld5,
+            16 => PlanetSprites::BarrenWorld6,
+            17 => PlanetSprites::BarrenWorld7,
+            18 => PlanetSprites::BarrenWorld8,
+            19 => PlanetSprites::BarrenWorld9,
+            20 => PlanetSprites::BarrenWorld10,
+            21 => PlanetSprites::GasGiantWorld1,
+            22 => PlanetSprites::GasGiantWorld2,
+            23 => PlanetSprites::GasGiantWorld3,
+            24 => PlanetSprites::GasGiantWorld4,
+            25 => PlanetSprites::GasGiantWorld5,
+            26 => PlanetSprites::IceWorld1,
+            27 => PlanetSprites::IceWorld2,
+            28 => PlanetSprites::IceWorld3,
+            29 => PlanetSprites::IceWorld4,
+            30 => PlanetSprites::IceWorld5,
+            31 => PlanetSprites::IceWorld6,
+            32 => PlanetSprites::IceWorld7,
+            33 => PlanetSprites::IceWorld8,
+            34 => PlanetSprites::IceWorld9,
+            35 => PlanetSprites::IceWorld10,
+            36 => PlanetSprites::ParadiseWorld1,
+            37 => PlanetSprites::ParadiseWorld2,
+            38 => PlanetSprites::ParadiseWorld3,
+            39 => PlanetSprites::ParadiseWorld4,
+            40 => PlanetSprites::ParadiseWorld5,
+            41 => PlanetSprites::ParadiseWorld6,
+            42 => PlanetSprites::ParadiseWorld7,
+            43 => PlanetSprites::ParadiseWorld8,
+            44 => PlanetSprites::ParadiseWorld9,
+            45 => PlanetSprites::ParadiseWorld10,
+            46 => PlanetSprites::WetWorld1,
+            47 => PlanetSprites::WetWorld2,
+            48 => PlanetSprites::WetWorld3,
+            49 => PlanetSprites::WetWorld4,
+            50 => PlanetSprites::WetWorld5,
+            51 => PlanetSprites::WetWorld6,
+            52 => PlanetSprites::WetWorld7,
+            53 => PlanetSprites::WetWorld8,
+            54 => PlanetSprites::WetWorld9,
+            _ => PlanetSprites::WetWorld10,
         }
     }
 }

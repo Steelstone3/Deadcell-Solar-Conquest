@@ -1,16 +1,16 @@
 use crate::plugins::{
-    client_start_plugin::ClientStartPlugin, resources_plugin::ResourcesPlugin,
-    running_plugin::RunningPlugin, startup_plugin::StartupPlugin,
-    user_interface_plugin::UserInterfacePlugin,
+    client_start_plugin::ClientStartPlugin, events_plugin::EventsPlugin,
+    resources_plugin::ResourcesPlugin, running_plugin::RunningPlugin,
+    startup_plugin::StartupPlugin, user_interface_plugin::UserInterfacePlugin,
 };
 use bevy::{prelude::*, window::WindowResolution};
+use bevy_egui::EguiPlugin;
 use bevy_replicon::RepliconPlugins;
-use bevy_replicon_renet::{
-    RenetClient, RenetClientPlugin, netcode::NetcodeClientPlugin, renet::DefaultChannel,
-};
+use bevy_replicon_renet::{RenetClientPlugin, netcode::NetcodeClientPlugin};
 use deadcell_solar_conquest_shared::plugins::glue_plugin::GluePlugin;
 
 mod components;
+mod events;
 mod plugins;
 mod queries;
 mod resources;
@@ -38,47 +38,18 @@ fn main() {
                 }),
                 ..Default::default()
             }),
-        // EguiPlugin::default(),
+        EguiPlugin::default(),
         RenetClientPlugin,
         NetcodeClientPlugin,
         RepliconPlugins,
         GluePlugin,
         ClientStartPlugin,
+        EventsPlugin,
         ResourcesPlugin,
         UserInterfacePlugin,
         StartupPlugin,
         RunningPlugin,
     ));
 
-    app.add_systems(Update, receive_server_message_system);
-    app.add_systems(Update, send_client_message_system);
-
     app.run();
-}
-
-// TODO example
-fn receive_server_message_system(mut client: ResMut<RenetClient>) {
-    if !client.is_connected() {
-        println!("Client disconnected");
-        return;
-    }
-
-    while let Some(message) = client.receive_message(DefaultChannel::ReliableOrdered) {
-        if let Ok(text) = String::from_utf8(message.to_vec()) {
-            println!("Received message from server: {}", text);
-        }
-    }
-}
-
-// TODO move to connection configuration system
-fn send_client_message_system(mut client: ResMut<RenetClient>) {
-    if !client.is_connected() {
-        println!("Client disconnected");
-        return;
-    }
-
-    let message = "client message";
-    client.send_message(DefaultChannel::ReliableOrdered, message.as_bytes().to_vec());
-
-    println!("I am a message being sent from the client to the server");
 }

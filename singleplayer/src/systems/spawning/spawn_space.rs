@@ -1,3 +1,9 @@
+use crate::{
+    assets::{enum_random::RandomVariant, sprites::space_sprites::SpaceSprites},
+    components::map::space::Space,
+    events::spawn_sprite_event::{SpawnSprite, SpawnSpriteEvent},
+    resources::{constants::SPACE_TILE_SIZE, game_settings::GameSettings},
+};
 use bevy::{
     ecs::{
         message::MessageWriter,
@@ -6,20 +12,13 @@ use bevy::{
     math::Vec3,
     transform::components::Transform,
 };
-use rand::random;
-
-use crate::{
-    components::map::space::Space,
-    events::spawn_sprite_event::{SpawnSprite, SpawnSpriteEvent},
-    resources::{constants::SPACE_TILE_SIZE, game_settings::GameSettings},
-};
 
 pub fn spawn_space(
     mut commands: Commands,
     mut spawn_sprite_event: MessageWriter<SpawnSpriteEvent>,
     game_settings: Res<GameSettings>,
 ) {
-    let space = Space::new(random());
+    let space = Space::new(SpaceSprites::random_variant());
 
     for x in -game_settings.map_size * game_settings.number_of_players as i32
         ..game_settings.map_size * game_settings.number_of_players as i32

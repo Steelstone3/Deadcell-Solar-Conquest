@@ -1,8 +1,8 @@
 use bevy::reflect::Reflect;
 use core::fmt::Display;
-use rand_derive2::RandGen;
+use strum::VariantArray;
 
-#[derive(Default, RandGen, Debug, PartialEq, Reflect)]
+#[derive(Default, VariantArray, Debug, PartialEq, Reflect)]
 pub enum WeaponSound {
     #[default]
     Blaster1,

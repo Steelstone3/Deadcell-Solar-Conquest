@@ -1,11 +1,9 @@
 use bevy::reflect::Reflect;
-use rand_derive2::RandGen;
 use std::fmt::Display;
+use strum::VariantArray;
 
-use crate::resources::faction::Faction;
-
-// TODO consider alternatative assets
-#[derive(RandGen, Debug, PartialEq, Reflect, Clone, Copy)]
+// TODO create alternative assets by hand
+#[derive(VariantArray, Debug, PartialEq, Reflect, Clone, Copy)]
 pub enum CommanderIcon {
     GranokImperialEmpireCommander,
     StarGuardAllianceCommander,
@@ -39,34 +37,3 @@ impl Display for CommanderIcon {
         }
     }
 }
-
-impl CommanderIcon {
-    pub fn convert_from(faction: Faction) -> CommanderIcon {
-        match faction {
-            Faction::GranokImperialEmpire => todo!(),
-            Faction::StarGuardAlliance => todo!(),
-            Faction::UniversalMechanicalContigent => todo!(),
-            Faction::VoidwalkerCollective => todo!(),
-            Faction::None => todo!(),
-        }
-    }
-}
-
-// #[cfg(test)]
-// mod commander_icons_should {
-//     use super::*;
-//     use rstest::rstest;
-
-//     #[rstest]
-//     #[case(Faction::Atark, CommanderIcon::AtarkCommander)]
-//     #[case(Faction::Karcan, CommanderIcon::KaranCommander)]
-//     #[case(Faction::Noozler, CommanderIcon::NoozlerCommander)]
-//     #[case(Faction::Granok, CommanderIcon::GranokCommander)]
-//     fn convert_from(#[case] faction: Faction, #[case] commander_icon: CommanderIcon) {
-//         // When
-//         let actual_commander_icon = CommanderIcon::convert_from(faction);
-
-//         // Then
-//         assert_eq!(commander_icon, actual_commander_icon);
-//     }
-// }

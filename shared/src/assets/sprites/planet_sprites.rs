@@ -1,10 +1,11 @@
 use bevy::reflect::Reflect;
-use rand_derive2::RandGen;
 use serde::{Deserialize, Serialize};
 use std::fmt::Display;
+use strum::VariantArray;
 
-#[derive(RandGen, Copy, Clone, Debug, PartialEq, Reflect, Deserialize, Serialize)]
+#[derive(VariantArray, Default, Copy, Clone, Debug, PartialEq, Reflect, Deserialize, Serialize)]
 pub enum PlanetSprites {
+    #[default]
     AridWorld1,
     AridWorld2,
     AridWorld3,

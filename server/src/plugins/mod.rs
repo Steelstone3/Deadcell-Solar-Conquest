@@ -1,3 +1,5 @@
-pub mod game_configuration_plugin;
+pub mod events_plugin;
+pub mod resources_plugin;
+pub mod running_plugin;
+pub mod server_running_plugin;
 pub mod server_start_plugin;
-pub mod spawn_game_universe_plugin;

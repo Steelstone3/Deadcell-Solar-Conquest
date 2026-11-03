@@ -10,7 +10,7 @@ use bevy::{
     math::Quat,
     prelude::Query,
 };
-use rand::{Rng, random};
+use rand::{RngExt, random};
 use std::cmp;
 
 pub fn spawn_resource_planets(
@@ -19,19 +19,19 @@ pub fn spawn_resource_planets(
     star_queries: Query<StarQuery>,
 ) {
     for star_query in star_queries.iter() {
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
 
-        let number_of_planets = rng.gen_range(3..6);
+        let number_of_planets = rng.random_range(3..6);
 
         for _ in 0..number_of_planets {
             let planet = Planet::new(random());
-            let angle: f32 = rng.gen_range(0.0..360.0);
+            let angle: f32 = rng.random_range(0.0..360.0);
             let mut transform = star_query
                 .transform
                 .with_rotation(Quat::from_rotation_z(angle.to_radians()));
 
             transform.translation +=
-                transform.up() * PLANET_CLOSEST_DISTANCE_TO_STAR * rng.gen_range(1.0..3.0)
+                transform.up() * PLANET_CLOSEST_DISTANCE_TO_STAR * rng.random_range(1.0..3.0)
                     + (cmp::max(
                         planet.size_component.size.x as u32,
                         planet.size_component.size.y as u32,

@@ -1,9 +1,8 @@
 [package]
 name = "deadcell-solar-conquest-singleplayer"
-version = "0.6.1"
+version = "0.6.2"
 authors = ["Skippy <steelstone3@gmail.com>", "Demengies <Demengies@gmail.com>"]
 edition = "2024"
-homepage = "https://github.com/Steelstone3/Deadcell-Solar-Conquest"
 repository = "https://github.com/Steelstone3/Deadcell-Solar-Conquest"
 license = "GPLv3"
 readme = "README.md"
@@ -16,16 +15,19 @@ wayland-sys = "0.31"
 
 [dependencies]
 # Fixed version dependencies
-bevy = { version = "0.19", features = ["serialize"] }
-bevy_egui = "0.42"
+bevy = { version = "0.20", features = ["serialize"] }
+bevy_egui = "0.43"
 serde = { version = "1", features = ["derive"] }
-rand = "0.8"
+rand = "0.10"
 
 # Latest and greatest dependencies
-rand_derive2 = "0"
 float-lerp = "0"
-rayon = "1"
+strum = { version = "0.28", features = ["derive"] }
+#rayon = "1"
 
 [dev-dependencies]
-renet_visualizer = "3"
+renet_visualizer = "4"
 rstest = "0"
+
+[lints]
+workspace = true

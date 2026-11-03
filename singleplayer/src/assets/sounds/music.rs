@@ -1,7 +1,9 @@
 use core::fmt::Display;
-use rand_derive2::RandGen;
 
-#[derive(Default, RandGen)]
+use strum::VariantArray;
+
+#[allow(dead_code)]
+#[derive(Default, VariantArray)]
 pub enum MusicSound {
     #[default]
     MenuMusic,

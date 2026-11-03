@@ -1,20 +1,18 @@
 use crate::plugins::{
-    game_configuration_plugin::GameConfigurationPlugin, server_start_plugin::ServerStartPlugin,
-    spawn_game_universe_plugin::StartupPlugin,
+    events_plugin::EventsPlugin, resources_plugin::ResourcesPlugin, running_plugin::RunningPlugin,
+    server_running_plugin::ServerRunningPlugin, server_start_plugin::ServerStartPlugin,
 };
 use bevy::{
     MinimalPlugins,
-    app::{App, PluginGroup, ScheduleRunnerPlugin, Update},
-    ecs::system::ResMut,
+    app::{App, PluginGroup, ScheduleRunnerPlugin},
     state::app::StatesPlugin,
 };
 use bevy_replicon::RepliconPlugins;
-use bevy_replicon_renet::{
-    RenetServer, RenetServerPlugin, netcode::NetcodeServerPlugin, renet::DefaultChannel,
-};
+use bevy_replicon_renet::{RenetServerPlugin, netcode::NetcodeServerPlugin};
 use deadcell_solar_conquest_shared::plugins::glue_plugin::GluePlugin;
 use std::time::Duration;
 
+mod events;
 mod plugins;
 mod resources;
 mod systems;
@@ -35,31 +33,11 @@ fn main() {
         RepliconPlugins,
         GluePlugin,
         ServerStartPlugin,
-        StartupPlugin,
-        GameConfigurationPlugin,
+        ServerRunningPlugin,
+        EventsPlugin,
+        RunningPlugin,
+        ResourcesPlugin,
     ));
 
-    app.add_systems(Update, send_server_message_system);
-    app.add_systems(Update, recieve_client_message_system);
-
     app.run();
-}
-
-// TODO example
-fn send_server_message_system(mut server: ResMut<RenetServer>) {
-    server.broadcast_message(DefaultChannel::ReliableOrdered, "server message".as_bytes());
-
-    println!("I am a message being sent from the server to the client");
-}
-
-// TODO move to connection configuration system
-fn recieve_client_message_system(mut server: ResMut<RenetServer>) {
-    for client_id in server.clients_id() {
-        if let Some(message) = server.receive_message(client_id, DefaultChannel::ReliableOrdered) {
-            println!(
-                "I am a message being received from the client: {}",
-                String::from_utf8_lossy(&message)
-            );
-        }
-    }
 }

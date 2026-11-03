@@ -1,10 +1,11 @@
 use bevy::reflect::Reflect;
-use rand_derive2::RandGen;
 use serde::{Deserialize, Serialize};
 use std::fmt::Display;
+use strum::VariantArray;
 
-#[derive(RandGen, Copy, Clone, Debug, PartialEq, Reflect, Serialize, Deserialize)]
+#[derive(VariantArray, Default, Copy, Clone, Debug, PartialEq, Reflect, Serialize, Deserialize)]
 pub enum SpaceSprites {
+    #[default]
     Space1,
     Space2,
     Space3,

@@ -14,7 +14,7 @@ use bevy::{
     prelude::Res,
     transform::components::Transform,
 };
-use rand::Rng;
+use rand::RngExt;
 
 pub fn spawn_starter_starbase(
     mut commands: Commands,
@@ -22,16 +22,16 @@ pub fn spawn_starter_starbase(
     player_faction: Res<PlayerFaction>,
     settings: Res<GameSettings>,
 ) {
-    let mut rng = rand::thread_rng();
-    let angle = 360.0 / rng.gen_range(1.0..4.0) as f32;
+    let mut rng = rand::rng();
+    let angle = 360.0 / rng.random_range(1.0..4.0) as f32;
 
     let starbase_sprite = StarbaseSprites::sprite_convert_from(player_faction.player_faction);
 
     let starbase = Starbase::new(starbase_sprite);
 
-    let x: f32 = rand::thread_rng().gen_range(0.0..settings.map_size as f32)
+    let x: f32 = rand::rng().random_range(0.0..settings.map_size as f32)
         + starbase.size_component.size.x * 1.5;
-    let y: f32 = rand::thread_rng().gen_range(0.0..settings.map_size as f32)
+    let y: f32 = rand::rng().random_range(0.0..settings.map_size as f32)
         + starbase.size_component.size.x * 1.5;
 
     let transform = Transform::from_xyz(x, y, starbase.size_component.z_index)
