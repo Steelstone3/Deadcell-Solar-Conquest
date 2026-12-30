@@ -2,7 +2,7 @@ use crate::{
     assets::sprites::planet_sprites::PlanetSprites, components::size_component::SizeComponent,
     resources::constants::SPACE_TILE_SIZE,
 };
-use bevy::{ecs::component::Component, math::Vec2};
+use bevy::{ecs::component::Component, math::Vec2, transform::components::Transform};
 use rand::RngExt;
 use serde::{Deserialize, Serialize};
 
@@ -12,6 +12,7 @@ const SIZE: f32 = SPACE_TILE_SIZE * 2.0; // maximum size
 #[derive(Component, Debug, Clone, Copy, Deserialize, Serialize)]
 pub struct Planet {
     pub sprite_path: PlanetSprites,
+    pub transform: Transform,
     pub size_component: SizeComponent,
 }
 
@@ -26,6 +27,7 @@ impl Planet {
                 size: Vec2::new(planet_sprite_size, planet_sprite_size),
                 z_index: 2.0,
             },
+            transform: Default::default(),
         }
     }
 }

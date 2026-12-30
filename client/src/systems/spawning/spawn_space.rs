@@ -1,11 +1,9 @@
-use crate::events::{
-    spawn_sprite_event::{SpawnSprite, SpawnSpriteEvent},
-    spawn_world_events::SpawnSpaceEvent,
-};
+use crate::events::spawn_sprite_event::{SpawnSprite, SpawnSpriteEvent};
 use bevy::ecs::{
     message::{MessageReader, MessageWriter},
     system::Commands,
 };
+use deadcell_solar_conquest_shared::messages::spawn_universe_events::SpawnSpaceEvent;
 
 pub fn spawn_space(
     mut commands: Commands,

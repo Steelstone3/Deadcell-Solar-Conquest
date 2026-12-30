@@ -12,7 +12,6 @@ use bevy_replicon_renet::{RenetServerPlugin, netcode::NetcodeServerPlugin};
 use deadcell_solar_conquest_shared::plugins::glue_plugin::GluePlugin;
 use std::time::Duration;
 
-mod events;
 mod plugins;
 mod resources;
 mod systems;
@@ -35,8 +34,8 @@ fn main() {
         ServerStartPlugin,
         ServerRunningPlugin,
         EventsPlugin,
-        RunningPlugin,
         ResourcesPlugin,
+        RunningPlugin,
     ));
 
     app.run();

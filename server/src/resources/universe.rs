@@ -1,35 +1,25 @@
-use bevy::ecs::resource::Resource;
-use deadcell_solar_conquest_shared::assets::{
-    enum_random::RandomVariant,
-    sprites::{
-        planet_sprites::PlanetSprites, space_sprites::SpaceSprites, star_sprites::StarSprites,
-    },
+use crate::systems::spawn_universe::{
+    spawn_planets::random_planet_distribution, spawn_space::create_solar_system,
+    spawn_stars::random_star_distribution,
 };
-use rand::RngExt;
+use bevy::ecs::resource::Resource;
+use deadcell_solar_conquest_shared::components::universe::{
+    planet::Planet, space::Space, star::Star,
+};
 
 #[derive(Resource)]
 pub struct Universe {
-    pub random_space_sprite: SpaceSprites,
-    #[allow(dead_code)]
-    pub random_planet_sprites: Vec<PlanetSprites>,
-    #[allow(dead_code)]
-    pub random_star_sprites: Vec<StarSprites>,
+    pub solar_system: Vec<Space>,
+    pub random_stars: Vec<Star>,
+    pub random_planets: Vec<Planet>,
 }
 
 impl Default for Universe {
     fn default() -> Self {
-        let mut rng = rand::rng();
-        let star_count = rng.random_range(1..=8);
-        let planet_count = rng.random_range(1..=32);
-
         Self {
-            random_space_sprite: SpaceSprites::random_variant(),
-            random_planet_sprites: (0..planet_count)
-                .map(|_| PlanetSprites::random_variant()) // or StarSprites::...
-                .collect(),
-            random_star_sprites: (0..star_count)
-                .map(|_| StarSprites::random_variant()) // or StarSprites::...
-                .collect(),
+            solar_system: create_solar_system(),
+            random_stars: random_star_distribution(),
+            random_planets: random_planet_distribution(),
         }
     }
 }

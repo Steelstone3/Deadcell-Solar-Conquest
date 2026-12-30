@@ -1,4 +1,3 @@
-use crate::events::spawn_world_events::SpawnSpaceEvent;
 use bevy::ecs::{message::MessageWriter, observer::On, system::ResMut};
 use bevy_replicon_renet::{
     RenetServer, RenetServerEvent,
@@ -8,7 +7,13 @@ use bevy_replicon_renet::{
     },
 };
 use deadcell_solar_conquest_shared::{
-    messages::server_messages::ServerMessages, resources::game_settings::GameSettings,
+    messages::{
+        server_messages::ServerMessages,
+        spawn_universe_events::{
+            SpawnPlanetServerEvent, SpawnSpaceServerEvent, SpawnStarServerEvent,
+        },
+    },
+    resources::lobby::ServerLobby,
 };
 
 pub fn send_server_message_system(mut _server: ResMut<RenetServer>) {
@@ -55,16 +60,20 @@ pub fn receive_client_message_system(mut server: ResMut<RenetServer>) {
 
 pub fn handle_events_system(
     server_event: On<RenetServerEvent>,
-    mut game_settings: ResMut<GameSettings>,
-    mut spawn_space_message_writer: MessageWriter<SpawnSpaceEvent>,
+    mut server_lobby: ResMut<ServerLobby>,
+    mut spawn_space_server_event: MessageWriter<SpawnSpaceServerEvent>,
+    mut spawn_star_server_event: MessageWriter<SpawnStarServerEvent>,
+    mut spawn_planet_server_event: MessageWriter<SpawnPlanetServerEvent>,
 ) {
     match **server_event {
         ServerEvent::ClientConnected { client_id } => {
             println!("Client {client_id} connected");
 
-            game_settings.lobby.push(client_id);
+            server_lobby.players.push(client_id);
 
-            spawn_space_message_writer.write(SpawnSpaceEvent { client_id });
+            spawn_space_server_event.write(SpawnSpaceServerEvent { client_id });
+            spawn_star_server_event.write(SpawnStarServerEvent { client_id });
+            spawn_planet_server_event.write(SpawnPlanetServerEvent { client_id });
         }
         ServerEvent::ClientDisconnected { client_id, reason } => {
             println!("Client {client_id} disconnected: {reason}");

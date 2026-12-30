@@ -1,7 +1,9 @@
-use crate::events::spawn_world_events::{SpawnPlanetEvent, SpawnSpaceEvent, SpawnStarEvent};
 use bevy::ecs::{message::MessageWriter, system::ResMut};
 use bevy_replicon_renet::{RenetClient, renet::DefaultChannel};
-use deadcell_solar_conquest_shared::messages::server_messages::ServerMessages;
+use deadcell_solar_conquest_shared::messages::{
+    server_messages::ServerMessages,
+    spawn_universe_events::{SpawnPlanetEvent, SpawnSpaceEvent, SpawnStarEvent},
+};
 
 pub fn send_client_message_system(mut _client: ResMut<RenetClient>) {
     if !_client.is_connected() {
